@@ -614,25 +614,6 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  Git commits: MMDVM-Host c145bc8, MMDVMCal 888aa8e, MMDVM-Display a1a6f2a, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
 
 Package: nxdnclients
-Version: 2026.03.08-0~deb13u1
-Architecture: armhf
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/n/nxdnclients/nxdnclients_2026.03.08-0~deb13u1_armhf.deb
-Size: 2239236
-MD5sum: d15cc9dae0a06095945b3e14037cc705
-SHA1: ac04c04b6f3359d518f29f0c6d2d6ac1169cb4f3
-SHA256: 6ff9ca5e1c81789ffe0f2e6a73ca484eb5799351278e5b6a7f5bf0f3c52ecca3
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/NXDNClients
-Description: NXDN Clients for Amateur Radio
- NXDN Gateway, Parrot and Cross-Mode converters
- Includes NXDNGateway, NXDNParrot, and NXDN2DMR
- Built for Debian trixie
- Git commits: NXDNClients fdaf991, MMDVM_CM 1dd5383
-
-Package: nxdnclients
 Version: 2026.03.08-2~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -707,6 +688,25 @@ Description: NXDN Clients for Amateur Radio
  Includes NXDNGateway, NXDNParrot, and NXDN2DMR
  Built for Debian trixie
  Git commits: NXDNClients 342f086, MMDVM_CM 1dd5383
+
+Package: nxdnclients
+Version: 2026.11.30-0~deb13u1
+Architecture: armhf
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/n/nxdnclients/nxdnclients_2026.11.30-0~deb13u1_armhf.deb
+Size: 2348184
+MD5sum: 292ddf307c90cf986ed0a87444a7921a
+SHA1: 5cacd2c1ed1a796d67418acb19abc4769fe97ca4
+SHA256: d8abf1a48623ee2244e686c9cee847c2ae0dd30b2be7eca5ba2a289df3bd814d
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/NXDNClients
+Description: NXDN Clients for Amateur Radio
+ NXDN Gateway, Parrot and Cross-Mode converters
+ Includes NXDNGateway, NXDNParrot, and NXDN2DMR
+ Built for Debian trixie
+ Git commits: NXDNClients 4286c0a, MMDVM_CM 1dd5383
 
 Package: p25clients
 Version: 2026.03.08-0~deb13u1

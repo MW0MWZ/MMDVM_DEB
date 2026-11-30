@@ -589,25 +589,6 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  Git commits: MMDVM-Host c145bc8, MMDVMCal 888aa8e, MMDVM-Display a1a6f2a, MMDVM-Info 69d6c09
 
 Package: nxdnclients
-Version: 2026.03.08-0~deb13u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/n/nxdnclients/nxdnclients_2026.03.08-0~deb13u1_amd64.deb
-Size: 2290612
-MD5sum: f1e733ffdc90cfb480acb307f07c9511
-SHA1: 4b045f515b31ca46c3228585bd609ef398cac171
-SHA256: 6cac870ff0cb222faeeae50af7342a266d6098c26044025bac58969bc299703d
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/NXDNClients
-Description: NXDN Clients for Amateur Radio
- NXDN Gateway, Parrot and Cross-Mode converters
- Includes NXDNGateway, NXDNParrot, and NXDN2DMR
- Built for Debian trixie
- Git commits: NXDNClients fdaf991, MMDVM_CM 1dd5383
-
-Package: nxdnclients
 Version: 2026.03.08-2~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -682,6 +663,25 @@ Description: NXDN Clients for Amateur Radio
  Includes NXDNGateway, NXDNParrot, and NXDN2DMR
  Built for Debian trixie
  Git commits: NXDNClients 342f086, MMDVM_CM 1dd5383
+
+Package: nxdnclients
+Version: 2026.11.30-0~deb13u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/n/nxdnclients/nxdnclients_2026.11.30-0~deb13u1_amd64.deb
+Size: 2412140
+MD5sum: dd9b28570b27570b485d76ed92d82c30
+SHA1: 8e526a0af1daad0be7b0073cef66353634c12926
+SHA256: 89a223581dad09eb9da685edc85334099463e921860124957f62250b28cc6ac9
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/NXDNClients
+Description: NXDN Clients for Amateur Radio
+ NXDN Gateway, Parrot and Cross-Mode converters
+ Includes NXDNGateway, NXDNParrot, and NXDN2DMR
+ Built for Debian trixie
+ Git commits: NXDNClients 4286c0a, MMDVM_CM 1dd5383
 
 Package: p25clients
 Version: 2026.03.08-0~deb13u1
