@@ -823,15 +823,15 @@ Description: Pi-Star MCP — web dashboard and process supervisor
  Built for Debian trixie
 
 Package: pi-star
-Version: 2026.11.30-6~deb13u1
+Version: 2026.11.30-11~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
 Depends: mosquitto, mmdvmhost, dmrclients, dstarclients, ysfclients, nxdnclients, p25clients, fmclients, aprsclients, pocsagclients, dstarrepeater, stm32flash, dfu-util, stlink-tools, avrdude
-Filename: pool/main/p/pi-star/pi-star_2026.11.30-6~deb13u1_armhf.deb
-Size: 6649012
-MD5sum: 41db7963e26285db755444e7b09f0e57
-SHA1: 691387c463e467add25b82bc4ddc0b3e756df9ae
-SHA256: d06adffbf332afcae53eceaf846749f4fd002511548439db5f67bd8d2eb57f83
+Filename: pool/main/p/pi-star/pi-star_2026.11.30-11~deb13u1_armhf.deb
+Size: 6676556
+MD5sum: 3ace5f8ef2651b36f9800cc4a08fa7cd
+SHA1: 52afcfcdd389657400db50190dbf20cb07ec5eec
+SHA256: 76b2cf4e41705a4a3a9c5d2dd206b466ac04404a675907bf7fc2e1b4a5243e4e
 Section: hamradio
 Priority: optional
 Homepage: https://pistar.uk
