@@ -969,36 +969,6 @@ Description: POCSAG/DAPNET Gateway for Amateur Radio
  Git commit: 29c9600
 
 Package: ysfclients
-Version: 2025.11.24-1~deb13u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11)
-Recommends: ntp | chrony
-Filename: pool/main/y/ysfclients/ysfclients_2025.11.24-1~deb13u1_amd64.deb
-Size: 2821328
-MD5sum: 9ec55d9c1e15ec088be6d1a419dcd9a4
-SHA1: 454744e1174fed9e22ad2c9426722338cad089e6
-SHA256: c8b600cf354611299612739514aaa670efddac64582696dccde9685eb4286354
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/YSFClients
-Description: YSF Clients for Amateur Radio
- YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
- digital communications using Yaesu System Fusion (YSF) protocol.
- .
- This package includes:
-  - YSFGateway: Gateway for YSF networks
-  - YSFParrot: Echo/parrot server for testing
-  - DGIdGateway: Digital Group ID Gateway
-  - YSF2DMR: Cross-mode converter from YSF to DMR
-  - YSF2NXDN: Cross-mode converter from YSF to NXDN
-  - YSF2P25: Cross-mode converter from YSF to P25
- .
- Built for Debian trixie
- YSFClients commit: 05aa577
- MMDVM_CM commit: 1dd5383
-
-Package: ysfclients
 Version: 2026.03.08-0~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -1116,4 +1086,34 @@ Description: YSF Clients for Amateur Radio
  .
  Built for Debian trixie
  YSFClients commit: 405aa74
+ MMDVM_CM commit: 1dd5383
+
+Package: ysfclients
+Version: 2026.11.30-0~deb13u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Recommends: ntp | chrony
+Filename: pool/main/y/ysfclients/ysfclients_2026.11.30-0~deb13u1_amd64.deb
+Size: 4768424
+MD5sum: 7b05f85f7164fd8dfff75ea433043a9b
+SHA1: 7e284929aa7c9fa914da8415248783fb00eceaad
+SHA256: 823adcaf61e0a56f9cf14a22eb3f1887b20a960fa9a8274e19808f0c5019d757
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/YSFClients
+Description: YSF Clients for Amateur Radio
+ YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
+ digital communications using Yaesu System Fusion (YSF) protocol.
+ .
+ This package includes:
+  - YSFGateway: Gateway for YSF networks
+  - YSFParrot: Echo/parrot server for testing
+  - DGIdGateway: Digital Group ID Gateway
+  - YSF2DMR: Cross-mode converter from YSF to DMR
+  - YSF2NXDN: Cross-mode converter from YSF to NXDN
+  - YSF2P25: Cross-mode converter from YSF to P25
+ .
+ Built for Debian trixie
+ YSFClients commit: 02a0fb8
  MMDVM_CM commit: 1dd5383
