@@ -543,9 +543,7 @@ jobs:
             
             console.log(`Triggering build for ${packageList.length} package(s): ${packageList.join(', ')}`);
             
-            // If many packages, build all. Otherwise build specific ones
-            const packageParam = packageList.length > 3 ? 'all' : packageList[0];
-            
+            // One build for every package updated (not the first alone)
             try {
               await github.rest.actions.createWorkflowDispatch({
                 owner: context.repo.owner,
@@ -553,7 +551,8 @@ jobs:
                 workflow_id: 'build-debian-packages.yml',
                 ref: 'main',
                 inputs: {
-                  package: packageParam,
+                  package: 'all',
+                  packages: packageList.join(' '),
                   debian_version: 'all'
                 }
               });

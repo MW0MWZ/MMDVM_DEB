@@ -21,6 +21,11 @@ on:
           - pocsagclients
           - wiringpi
           - ysfclients
+      packages:
+        description: 'Several packages, space separated (overrides package; used by the update check)'
+        required: false
+        default: ''
+        type: string
       debian_version:
         description: 'Debian version (or "all" for all versions)'
         required: true
@@ -69,8 +74,14 @@ jobs:
           
       - name: Determine packages to build
         id: packages
+        env:
+          PACKAGES_INPUT: ${{ github.event.inputs.packages }}
         run: |
-          if [ "${{ github.event.inputs.package }}" = "all" ] || [ -z "${{ github.event.inputs.package }}" ]; then
+          LIST=$(printf '%s' "$PACKAGES_INPUT" | tr -cs 'a-z0-9_-' ' ' | xargs)
+          if [ -n "$LIST" ]; then
+            # Several packages in one build (the update check)
+            echo "packages=[$(printf '"%s",' $LIST | sed 's/,$//')]" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.inputs.package }}" = "all" ] || [ -z "${{ github.event.inputs.package }}" ]; then
             echo 'packages=["wiringpi","mmdvmhost","dmrclients","dstarclients","dstarrepeater","ysfclients","nxdnclients","p25clients","aprsclients","pocsagclients","fmclients"]' >> $GITHUB_OUTPUT
           else
             echo 'packages=["${{ github.event.inputs.package }}"]' >> $GITHUB_OUTPUT
@@ -595,7 +606,7 @@ jobs:
             echo "### Build Configuration"
             echo "| Setting | Value |"
             echo "|---------|-------|"
-            echo "| Packages | ${{ github.event.inputs.package || 'all' }} |"
+            echo "| Packages | ${{ github.event.inputs.packages || github.event.inputs.package || 'all' }} |"
             echo "| Debian Versions | ${{ github.event.inputs.debian_version || 'all' }} |"
             echo "| Build Number | ${{ github.run_number }} |"
             echo ""
