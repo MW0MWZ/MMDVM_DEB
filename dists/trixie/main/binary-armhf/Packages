@@ -709,25 +709,6 @@ Description: NXDN Clients for Amateur Radio
  Git commits: NXDNClients 4286c0a, MMDVM_CM 1dd5383
 
 Package: p25clients
-Version: 2026.03.08-0~deb13u1
-Architecture: armhf
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/p/p25clients/p25clients_2026.03.08-0~deb13u1_armhf.deb
-Size: 1112364
-MD5sum: ad42eb8784d803c8653f661d535d68af
-SHA1: db061044c1d57a5f199764b0f24e49653c2f4ea2
-SHA256: f63494ef53b896e8a7413a21a606bf6142eb60665125aca8e674734240a3f309
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/P25Clients
-Description: P25 Clients for Amateur Radio
- P25 Gateway and Parrot for digital communications
- Includes P25Gateway and P25Parrot
- Built for Debian trixie
- Git commit: 9507e3d
-
-Package: p25clients
 Version: 2026.03.08-1~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -802,6 +783,25 @@ Description: P25 Clients for Amateur Radio
  Includes P25Gateway and P25Parrot
  Built for Debian trixie
  Git commit: 32989c6
+
+Package: p25clients
+Version: 2026.11.30-0~deb13u1
+Architecture: armhf
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/p/p25clients/p25clients_2026.11.30-0~deb13u1_armhf.deb
+Size: 1223044
+MD5sum: 02c8c6246b49559bd9464d3c58eab743
+SHA1: 6f993a2a327225786992eb9c95907bc2c5a290d2
+SHA256: ca418851155a5d046a19a355fce31194736221163f4d06fa0b0116066ae8d8ff
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/P25Clients
+Description: P25 Clients for Amateur Radio
+ P25 Gateway and Parrot for digital communications
+ Includes P25Gateway and P25Parrot
+ Built for Debian trixie
+ Git commit: 9893f49
 
 Package: pi-star
 Version: 2026.11.28-10~deb13u1
