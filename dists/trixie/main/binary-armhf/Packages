@@ -804,15 +804,15 @@ Description: P25 Clients for Amateur Radio
  Git commit: 9893f49
 
 Package: pi-star
-Version: 2026.11.30-5~deb13u1
+Version: 2026.11.30-10~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
 Depends: mosquitto, mmdvmhost, dmrclients, dstarclients, ysfclients, nxdnclients, p25clients, fmclients, aprsclients, pocsagclients, dstarrepeater, stm32flash, dfu-util, stlink-tools, avrdude
-Filename: pool/main/p/pi-star/pi-star_2026.11.30-5~deb13u1_armhf.deb
-Size: 6645192
-MD5sum: d7a4f0c2e78780ad5b994040691eff29
-SHA1: 622977cd4f9ea5fe11d8b6087a303cd39c83d9a3
-SHA256: 1341905519e3e07c2bb14a40a95909d9d0b16d20fab5fd0e2847b99501f4878f
+Filename: pool/main/p/pi-star/pi-star_2026.11.30-10~deb13u1_armhf.deb
+Size: 6665380
+MD5sum: ff6532dcf1509f8d8bc4aa723c61ecb7
+SHA1: 355a4fba53b058c01ef701c9e3351c99f182129c
+SHA256: bbf02c5590ad47005914056bc450ee488cf3dc8ce840e380ee291acf353b4c48
 Section: hamradio
 Priority: optional
 Homepage: https://pistar.uk
