@@ -779,25 +779,6 @@ Description: P25 Clients for Amateur Radio
  Git commit: 9893f49
 
 Package: pi-star
-Version: 2026.11.28-13~deb12u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: mosquitto, mmdvmhost, dmrclients, dstarclients, ysfclients, nxdnclients, p25clients, fmclients, aprsclients, pocsagclients, dstarrepeater, stm32flash, dfu-util, stlink-tools, avrdude
-Filename: pool/main/p/pi-star/pi-star_2026.11.28-13~deb12u1_amd64.deb
-Size: 7148144
-MD5sum: d3d8b7244ee1635074cc65efc302edec
-SHA1: 631ee8ac730320730f111687a8b8645f088a87f7
-SHA256: 8ef356c7959a6ff63911778957b63c7e367c5c63f36e5172ea68b6f85e5daaec
-Section: hamradio
-Priority: optional
-Homepage: https://pistar.uk
-Description: Pi-Star MCP — web dashboard and process supervisor
- Single Go binary that serves the Pi-Star web dashboard and manages
- all amateur radio digital voice services (MMDVM-Host, gateways, bridges).
- .
- Built for Debian bookworm
-
-Package: pi-star
 Version: 2026.11.30-1~deb12u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -864,6 +845,25 @@ Size: 7332940
 MD5sum: 915fd75c10aebb309e4925849f8480e6
 SHA1: eae8147c68d557d7434e32794ce902e09daa8a3d
 SHA256: df6c2b890d4188b223e0e718e05042ae4e66d8dda6e32e63d625fbfa25e8a4f5
+Section: hamradio
+Priority: optional
+Homepage: https://pistar.uk
+Description: Pi-Star MCP — web dashboard and process supervisor
+ Single Go binary that serves the Pi-Star web dashboard and manages
+ all amateur radio digital voice services (MMDVM-Host, gateways, bridges).
+ .
+ Built for Debian bookworm
+
+Package: pi-star
+Version: 2026.11.30-6~deb12u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: mosquitto, mmdvmhost, dmrclients, dstarclients, ysfclients, nxdnclients, p25clients, fmclients, aprsclients, pocsagclients, dstarrepeater, stm32flash, dfu-util, stlink-tools, avrdude
+Filename: pool/main/p/pi-star/pi-star_2026.11.30-6~deb12u1_amd64.deb
+Size: 7333624
+MD5sum: 959c6b90d10d7c484de8042650ca479e
+SHA1: 236551f874f9f1b7d02f282b7d1ebfdc07f5a7f7
+SHA256: 98cdcc881e6e7320649c8fa5aa43ae3eea73b1a9c30e2f0e033773cc8a9257f5
 Section: hamradio
 Priority: optional
 Homepage: https://pistar.uk
