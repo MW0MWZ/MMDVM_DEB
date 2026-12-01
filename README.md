@@ -156,7 +156,11 @@ Every workflow ends by deleting old workflow runs (`cleanup-runs.yml`, also week
 
 ### Automatic Builds
 
-The repository can monitor upstream repositories for changes and automatically rebuild packages when updates are detected (workflow available but not scheduled by default).
+The repository checks its upstream repositories twice a day (02:00 and 14:00 UTC) and automatically rebuilds packages when updates are detected.
+
+Each package is published only when all of its builds (every architecture and Debian version) pass. One that fails is left out, the others are still published, and the run is marked failed.
+
+`build-state.txt` on gh-pages records, for every package, the upstream commits it was last published from, and how many automatic builds the update check has started for its current commits. A package whose current commits were never published (its build failed or was cancelled) is built again by the next update check, while no build is queued or running. Each set of commits gets at most 2 automatic builds, so a package that keeps failing stops being retried: it builds again when upstream moves on, or when built by hand. A manual build that publishes it clears the count.
 
 ## 📝 Package Versioning
 

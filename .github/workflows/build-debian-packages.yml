@@ -62,6 +62,7 @@ jobs:
     outputs:
       debian_versions: ${{ steps.versions.outputs.versions }}
       packages: ${{ steps.packages.outputs.packages }}
+      package_list: ${{ steps.packages.outputs.list }}
     steps:
       - name: Determine Debian versions to build
         id: versions
@@ -80,18 +81,23 @@ jobs:
           LIST=$(printf '%s' "$PACKAGES_INPUT" | tr -cs 'a-z0-9_-' ' ' | xargs)
           if [ -n "$LIST" ]; then
             # Several packages in one build (the update check)
-            echo "packages=[$(printf '"%s",' $LIST | sed 's/,$//')]" >> $GITHUB_OUTPUT
+            :
           elif [ "${{ github.event.inputs.package }}" = "all" ] || [ -z "${{ github.event.inputs.package }}" ]; then
-            echo 'packages=["wiringpi","mmdvmhost","dmrclients","dstarclients","dstarrepeater","ysfclients","nxdnclients","p25clients","aprsclients","pocsagclients","fmclients"]' >> $GITHUB_OUTPUT
+            LIST="wiringpi mmdvmhost dmrclients dstarclients dstarrepeater ysfclients nxdnclients p25clients aprsclients pocsagclients fmclients"
           else
-            echo 'packages=["${{ github.event.inputs.package }}"]' >> $GITHUB_OUTPUT
+            LIST="${{ github.event.inputs.package }}"
           fi
+          echo "packages=[$(printf '"%s",' $LIST | sed 's/,$//')]" >> $GITHUB_OUTPUT
+          echo "list=$LIST" >> $GITHUB_OUTPUT
 
   build:
     name: Build ${{ matrix.package }} for ${{ matrix.arch }} on Debian ${{ matrix.debian_version }}
     needs: prepare
     runs-on: ubuntu-latest
     strategy:
+      # One package failing must not cancel the others: each is
+      # published when all of its own builds pass (see build-results.sh)
+      fail-fast: false
       matrix:
         arch: [amd64, arm64, armhf]
         debian_version: ${{ fromJson(needs.prepare.outputs.debian_versions) }}
@@ -540,9 +546,12 @@ jobs:
     permissions:
       contents: write
       pages: read
+    # Runs when some builds failed too: a package is published only when
+    # every build of it passed, and the others are left out (the update
+    # check builds them again, see build-state.sh)
     if: |
-      always() && 
-      needs.build.result == 'success' &&
+      !cancelled() &&
+      needs.prepare.result == 'success' &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     
     steps:
@@ -560,7 +569,24 @@ jobs:
         with:
           path: artifacts/
 
+      - name: Sort built from failed packages
+        id: results
+        env:
+          PACKAGES: ${{ needs.prepare.outputs.package_list }}
+          VERSIONS: ${{ join(fromJson(needs.prepare.outputs.debian_versions), ' ') }}
+        run: |
+          scripts/build-results.sh results artifacts "$PACKAGES" "$VERSIONS"
+          echo "Built: $(cut -d' ' -f1 results/good | xargs)"
+          echo "Failed: $(xargs < results/bad)"
+          if [ -s results/good ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -s results/bad ]; then
+            echo "failed=$(xargs < results/bad)" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Install repository tools
+        if: steps.results.outputs.publish == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y dpkg-dev apt-utils gnupg
@@ -569,10 +595,14 @@ jobs:
       # not as it was checked out, tidies the whole repository (orphans,
       # old versions, all of dists/ written and signed afresh, site files)
       # and never force-pushes: a Pi-Star release published while this run
-      # was busy stays published.
+      # was busy stays published. build-state.txt records what was
+      # published, for the update check; only a build for every Debian
+      # version counts.
       - name: Publish to gh-pages
         id: process
+        if: steps.results.outputs.publish == 'true'
         env:
+          RECORD_BUILT: ${{ (github.event.inputs.debian_version || 'all') == 'all' }}
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           GPG_KEY_ID: ${{ secrets.GPG_KEY_ID }}
           VERSIONS_TO_KEEP: ${{ github.event.inputs.versions_to_keep || '5' }}
@@ -581,10 +611,10 @@ jobs:
         run: |
           scripts/publish-repo.sh gh-pages \
             "Deploy: Build #${{ github.run_number }}" \
-            scripts/merge-artifacts.sh artifacts/debian-packages-*/
+            scripts/merge-build.sh results
 
       - name: Wait for the live repository, then purge Cloudflare
-        if: success()
+        if: success() && steps.results.outputs.publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           CLOUDFLARE_ZONE: ${{ secrets.CLOUDFLARE_ZONE }}
@@ -597,6 +627,7 @@ jobs:
           scripts/wait-for-pages.sh || \
             echo "::warning::https://deb.pistar.uk is not yet serving the deployed index"
       - name: Create workflow summary
+        if: steps.results.outputs.publish == 'true'
         env:
           CLEANUP_ENABLED: ${{ github.event.inputs.cleanup_after_build || 'true' }}
         run: |
@@ -630,6 +661,14 @@ jobs:
             echo 'sudo apt update && sudo apt install mmdvmhost'
             echo '```'
           } >> $GITHUB_STEP_SUMMARY
+
+      - name: Fail the run if any package failed
+        if: steps.results.outputs.failed != ''
+        env:
+          FAILED: ${{ steps.results.outputs.failed }}
+        run: |
+          echo "::error::Not published, failed to build: $FAILED"
+          exit 1
 
   # Keep the Actions history short (see cleanup-runs.yml)
   cleanup-runs:

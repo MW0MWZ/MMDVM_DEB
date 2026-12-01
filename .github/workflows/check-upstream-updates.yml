@@ -498,13 +498,122 @@ jobs:
             echo "updated=true" >> $GITHUB_OUTPUT
           fi
 
-  trigger-build:
-    name: Trigger Package Build
+  # A package whose recorded commits were never published (its build
+  # failed, or was cancelled) is built again, but each set of commits gets
+  # at most MAX_TRIES automatic builds, counted when the build is started:
+  # a package that keeps failing waits for a new upstream commit or a
+  # manual build, never loops. Retries wait while a build is queued or
+  # running, as it may be the one publishing them.
+  plan-builds:
+    name: Choose Packages to Build
     needs: [check-updates, update-sources]
     if: |
       always() &&
-      needs.check-updates.outputs.has_updates == 'true' &&
+      needs.check-updates.result == 'success' &&
+      needs.update-sources.result != 'failure' &&
       (github.event.inputs.trigger_build == 'true' || github.event_name == 'schedule')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      packages: ${{ steps.plan.outputs.packages }}
+
+    steps:
+      # main as it is now, with the commits update-sources recorded
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Checkout gh-pages for the build state
+        uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          path: gh-pages
+          fetch-depth: 1
+          sparse-checkout: build-state.txt
+          sparse-checkout-cone-mode: false
+
+      - name: Choose packages to build
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATED: ${{ needs.check-updates.outputs.packages }}
+          SPECIFIC_PACKAGES: ${{ github.event.inputs.packages || 'all' }}
+          MAX_TRIES: 2
+        run: |
+          set -e
+          STATE=gh-pages/build-state.txt
+          if [ "$SPECIFIC_PACKAGES" = "all" ] || [ -z "$SPECIFIC_PACKAGES" ]; then
+            PACKAGES=$(find packages -mindepth 2 -maxdepth 2 -name source.conf | cut -d'/' -f2 | sort)
+          else
+            PACKAGES=$(echo "$SPECIFIC_PACKAGES" | tr ',' ' ')
+          fi
+
+          BUSY=$(gh run list -R "$GITHUB_REPOSITORY" -w build-debian-packages.yml -L 20 \
+            --json status --jq '[.[] | select(.status != "completed")] | length')
+
+          BUILD="" RETRY="" GAVE_UP=""
+          : > tries.txt
+          for package in $PACKAGES; do
+            conf="packages/${package}/source.conf"
+            [ -f "$conf" ] || continue
+            pins=$(scripts/build-state.sh pinset "$conf")
+            case " $UPDATED " in
+            *" $package "*)
+              BUILD="$BUILD $package"
+              echo "$package $pins" >> tries.txt
+              continue
+              ;;
+            esac
+            [ "$(scripts/build-state.sh built "$STATE" "$package")" = "$pins" ] && continue
+            tries=$(scripts/build-state.sh tries "$STATE" "$package" "$pins")
+            if [ "$tries" -ge "$MAX_TRIES" ]; then
+              GAVE_UP="$GAVE_UP $package"
+            elif [ "$BUSY" -gt 0 ]; then
+              echo "$package: not published yet, waiting for the build in progress"
+            else
+              echo "$package: not published after $tries automatic builds, building again"
+              BUILD="$BUILD $package"
+              RETRY="$RETRY $package"
+              echo "$package $pins" >> tries.txt
+            fi
+          done
+          BUILD=$(echo $BUILD | xargs)
+          RETRY=$(echo $RETRY | xargs)
+          GAVE_UP=$(echo $GAVE_UP | xargs)
+
+          for package in $GAVE_UP; do
+            echo "::warning::$package failed $MAX_TRIES automatic builds of its recorded commits; it builds again on the next upstream commit, or by hand"
+          done
+
+          if [ -n "$BUILD" ]; then
+            scripts/update-state.sh gh-pages "Build state: start $BUILD" \
+              scripts/build-state.sh try-list "$PWD/tries.txt"
+          fi
+          echo "packages=$BUILD" >> "$GITHUB_OUTPUT"
+
+          {
+            if [ -n "$RETRY" ]; then
+              echo "## 🔁 Building again"
+              echo ""
+              for p in $RETRY; do echo "- \`$p\`: its last build was not published"; done
+              echo ""
+            fi
+            if [ -n "$GAVE_UP" ]; then
+              echo "## ⛔ Not retried"
+              echo ""
+              for p in $GAVE_UP; do echo "- \`$p\`: failed $MAX_TRIES automatic builds; waits for a new upstream commit or a manual build"; done
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  trigger-build:
+    name: Trigger Package Build
+    needs: [check-updates, update-sources, plan-builds]
+    if: |
+      always() &&
+      needs.plan-builds.outputs.packages != ''
     runs-on: ubuntu-latest
     outputs:
       triggered: ${{ steps.trigger.outputs.triggered }}
@@ -512,7 +621,7 @@ jobs:
     steps:
       - name: Debug packages variable
         run: |
-          echo "PACKAGES from check-updates: ${{ needs.check-updates.outputs.packages }}"
+          echo "PACKAGES from plan-builds: ${{ needs.plan-builds.outputs.packages }}"
           echo "Has updates: ${{ needs.check-updates.outputs.has_updates }}"
           echo "Update sources result: ${{ needs.update-sources.result }}"
       
@@ -522,7 +631,7 @@ jobs:
         with:
           script: |
             // Get packages from the correct output name
-            const packages = `${{ needs.check-updates.outputs.packages }}`.trim();
+            const packages = `${{ needs.plan-builds.outputs.packages }}`.trim();
             
             console.log('Raw packages value:', packages);
             
@@ -543,7 +652,7 @@ jobs:
             
             console.log(`Triggering build for ${packageList.length} package(s): ${packageList.join(', ')}`);
             
-            // One build for every package updated (not the first alone)
+            // One build for every package chosen (not the first alone)
             try {
               await github.rest.actions.createWorkflowDispatch({
                 owner: context.repo.owner,
@@ -587,7 +696,7 @@ jobs:
   # Keep the Actions history short (see cleanup-runs.yml)
   cleanup-runs:
     name: Cleanup old workflow runs
-    needs: [check-updates, update-sources, trigger-build, notification]
+    needs: [check-updates, update-sources, plan-builds, trigger-build, notification]
     if: always()
     permissions:
       actions: write
