@@ -384,24 +384,6 @@ Description: D-Star Repeater Controller for Amateur Radio
  Git commit: 6f2550b
 
 Package: fmclients
-Version: 2026.03.08-0~deb13u1
-Architecture: arm64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmd0 (>= 1.0.3), libmosquitto1t64
-Filename: pool/main/f/fmclients/fmclients_2026.03.08-0~deb13u1_arm64.deb
-Size: 617924
-MD5sum: 66ada1d601f8d6efa949c39ad2707666
-SHA1: 8761d412d61cd805ad1e789c10c937c8ef3713fb
-SHA256: fb050a5e4537cd6baf9d970e49e2500072b714cac85217ca11be2290d0ecd6ac
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/FMGateway
-Description: FM Clients for Amateur Radio
- FM repeater gateway for digital modes
- Built for Debian trixie
- Git commit: f71fe41
-
-Package: fmclients
 Version: 2026.03.08-1~deb13u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -472,6 +454,24 @@ Description: FM Clients for Amateur Radio
  FM repeater gateway for digital modes
  Built for Debian trixie
  Git commit: 02d7bd0
+
+Package: fmclients
+Version: 2026.12.02-0~deb13u1
+Architecture: arm64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmd0 (>= 0.0.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/f/fmclients/fmclients_2026.12.02-0~deb13u1_arm64.deb
+Size: 1198132
+MD5sum: 3d0f13081b4a4d3cfbb3f401bb5262af
+SHA1: 9a525df73a20f2681a768b943d8a27752144322a
+SHA256: 1a7337360a3b8a53e68d725aeb78cee24e497465ac8dd76066b6abc839aa395d
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/FMGateway
+Description: FM Clients for Amateur Radio
+ FM repeater gateway for digital modes
+ Built for Debian trixie
+ Git commit: 38c27d3
 
 Package: mmdvmhost
 Version: 2026.11.26-1~deb13u1
