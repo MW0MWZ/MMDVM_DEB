@@ -1,23 +1,4 @@
 Package: aprsclients
-Version: 2026.03.08-0~deb12u1
-Architecture: arm64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1
-Filename: pool/main/a/aprsclients/aprsclients_2026.03.08-0~deb12u1_arm64.deb
-Size: 533600
-MD5sum: b557d76bd0f639c0dde7a9a0f117faf6
-SHA1: 6e459302f764eb70c7ceef05e559cb6f3f463f7d
-SHA256: d952ffd0f1f8d25732b63f79bc89b40da48e78accf13dcfa222323fc61892873
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/APRSGateway
-Description: APRS Gateway for Amateur Radio
- APRS Gateway for digital voice networks
- Bridges APRS data between digital voice networks and APRS-IS
- Built for Debian bookworm
- Git commit: e861407
-
-Package: aprsclients
 Version: 2026.03.08-1~deb12u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -93,24 +74,24 @@ Description: APRS Gateway for Amateur Radio
  Built for Debian bookworm
  Git commit: 72838f2
 
-Package: dmrclients
-Version: 2026.03.08-0~deb12u1
+Package: aprsclients
+Version: 2026.12.07-0~deb12u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1
-Filename: pool/main/d/dmrclients/dmrclients_2026.03.08-0~deb12u1_arm64.deb
-Size: 2651608
-MD5sum: bf6973a3a667ca66fc0c632a6c044b7e
-SHA1: 7b2359b73755dbfe8a4f14d974aefbcb529fc047
-SHA256: bb6907423946dcf4f3ba87f3006af7ffbf4a2b4969b10a2715100f2859722753
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/a/aprsclients/aprsclients_2026.12.07-0~deb12u1_arm64.deb
+Size: 591392
+MD5sum: 6f20379f6ba2a9e3b0e251970f144574
+SHA1: d1c7dcf93a21d9e5ded7774c3a1ad1b251642bfc
+SHA256: 8401177a8fd8f11c14ac79a5cece4b55cf179b40792aea2a07adc446dfb6c6f2
 Section: hamradio
 Priority: optional
-Homepage: https://github.com/g4klx/DMRGateway
-Description: DMR Clients for Amateur Radio
- DMR Gateway and Cross-Mode converters for digital communications
- Includes DMRGateway, DMR2YSF, and DMR2NXDN
+Homepage: https://github.com/g4klx/APRSGateway
+Description: APRS Gateway for Amateur Radio
+ APRS Gateway for digital voice networks
+ Bridges APRS data between digital voice networks and APRS-IS
  Built for Debian bookworm
- Git commits: DMRGateway a2b30fc, MMDVM_CM 1dd5383
+ Git commit: 1421dbe
 
 Package: dmrclients
 Version: 2026.03.08-1~deb12u1
@@ -187,6 +168,25 @@ Description: DMR Clients for Amateur Radio
  Includes DMRGateway, DMR2YSF, and DMR2NXDN
  Built for Debian bookworm
  Git commits: DMRGateway d75d466, MMDVM_CM 1dd5383
+
+Package: dmrclients
+Version: 2026.12.07-0~deb12u1
+Architecture: arm64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2), libgps28 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/d/dmrclients/dmrclients_2026.12.07-0~deb12u1_arm64.deb
+Size: 2884996
+MD5sum: 8f4bf0447d5911b498fd2fcafec95ac5
+SHA1: 3a925f842aeb3b2544516154e82ecdb22f93337f
+SHA256: 56d3fb8b67bb3fb07a406e3c521f0df55c652f6633059ddb5a06bb7b2d353b53
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/DMRGateway
+Description: DMR Clients for Amateur Radio
+ DMR Gateway and Cross-Mode converters for digital communications
+ Includes DMRGateway, DMR2YSF, and DMR2NXDN
+ Built for Debian bookworm
+ Git commits: DMRGateway dba831c, MMDVM_CM 1dd5383
 
 Package: dstarclients
 Version: 2026.03.23-0~deb12u1
@@ -474,34 +474,6 @@ Description: FM Clients for Amateur Radio
  Git commit: 38c27d3
 
 Package: mmdvmhost
-Version: 2026.12.01-0~deb12u1
-Architecture: arm64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libi2c0 (>= 4.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11), wiringpi (>= 3.0), i2c-tools
-Recommends: mosquitto
-Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.01-0~deb12u1_arm64.deb
-Size: 8688868
-MD5sum: 79e0aa6b0c04e5b5ff51bbf5bc297c20
-SHA1: a89df862284eb19057741c6ce9f2f54c8035af0d
-SHA256: 05b64693b8fac24778d55bbc93cde104c7eb8a166f50f82067d3d477bd36f5d0
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/MMDVM-Host
-Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
- Multi-Mode Digital Voice Modem Host Software
- Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
- Includes the MMDVM-Display display driver, the MMDVM-Info information
- service it relies on, and the MMDVMCal calibration tool
- .
- This ARM build includes display hardware support for:
- - OLED displays (SSD1306, SH1106) via ArduiPi_OLED
- - HD44780 LCD displays with I2C PCF8574 expander
- - Uses wiringPi package from deb.pistar.uk
- .
- Built for Debian bookworm
- Git commits: MMDVM-Host d2a7d5d, MMDVMCal 888aa8e, MMDVM-Display a1a6f2a, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
-
-Package: mmdvmhost
 Version: 2026.12.01-1~deb12u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -612,6 +584,34 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  .
  Built for Debian bookworm
  Git commits: MMDVM-Host 7283138, MMDVMCal 888aa8e, MMDVM-Display 4964375, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
+
+Package: mmdvmhost
+Version: 2026.12.07-0~deb12u1
+Architecture: arm64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libi2c0 (>= 4.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11), wiringpi (>= 3.0), i2c-tools
+Recommends: mosquitto
+Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.07-0~deb12u1_arm64.deb
+Size: 8760288
+MD5sum: c87c972c967fc9cd08e756ed4c0c967b
+SHA1: 8ffdc6facfb669c091954fcbf4a0731a113f0a52
+SHA256: 4f1c5a86e6c9973bfc3eb15ff60d9488c1530e048ee6a9194b16e329c048c51c
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/MMDVM-Host
+Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
+ Multi-Mode Digital Voice Modem Host Software
+ Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
+ Includes the MMDVM-Display display driver, the MMDVM-Info information
+ service it relies on, and the MMDVMCal calibration tool
+ .
+ This ARM build includes display hardware support for:
+ - OLED displays (SSD1306, SH1106) via ArduiPi_OLED
+ - HD44780 LCD displays with I2C PCF8574 expander
+ - Uses wiringPi package from deb.pistar.uk
+ .
+ Built for Debian bookworm
+ Git commits: MMDVM-Host e7757d2, MMDVMCal 888aa8e, MMDVM-Display 478ba91, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
 
 Package: nxdnclients
 Version: 2026.03.08-2~deb12u1
@@ -899,25 +899,6 @@ Description: Pi-Star MCP — web dashboard and process supervisor
  Built for Debian bookworm
 
 Package: pocsagclients
-Version: 2026.03.08-0~deb12u1
-Architecture: arm64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1
-Filename: pool/main/p/pocsagclients/pocsagclients_2026.03.08-0~deb12u1_arm64.deb
-Size: 1106512
-MD5sum: 86f6e54b9aecdcd6e65cd6565a33099c
-SHA1: f6b49aa8c45f3687b2507ee10e50fab64c5aa2cd
-SHA256: b9609f3246b8e969a0134aeeb4732d0fa45551ed55c65c1328abeb3d8109b7dd
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/DAPNETGateway
-Description: POCSAG/DAPNET Gateway for Amateur Radio
- DAPNET Gateway for POCSAG paging network
- Supports connection to the DAPNET amateur radio paging network
- Built for Debian bookworm
- Git commit: c97ce09
-
-Package: pocsagclients
 Version: 2026.03.08-1~deb12u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -992,6 +973,25 @@ Description: POCSAG/DAPNET Gateway for Amateur Radio
  Supports connection to the DAPNET amateur radio paging network
  Built for Debian bookworm
  Git commit: 29c9600
+
+Package: pocsagclients
+Version: 2026.12.07-0~deb12u1
+Architecture: arm64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/p/pocsagclients/pocsagclients_2026.12.07-0~deb12u1_arm64.deb
+Size: 1381888
+MD5sum: d426a9af7a9378dc37eb28d60825323f
+SHA1: bdffca92de724e1b6dab41ad5e735c6b189573a0
+SHA256: 31ac8fee872f11c994f1328d6eab346d94b3affc209a3b5891cc958876b007fb
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/DAPNETGateway
+Description: POCSAG/DAPNET Gateway for Amateur Radio
+ DAPNET Gateway for POCSAG paging network
+ Supports connection to the DAPNET amateur radio paging network
+ Built for Debian bookworm
+ Git commit: d4ecd40
 
 Package: wiringpi
 Version: 3.16-0~deb12u1

@@ -1,23 +1,4 @@
 Package: aprsclients
-Version: 2026.03.08-0~deb13u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/a/aprsclients/aprsclients_2026.03.08-0~deb13u1_amd64.deb
-Size: 522396
-MD5sum: 8c11c339d5c86e57ecf5e4f86a9fb4ee
-SHA1: 4fbd648d65665ebbfd2ce231fd5215b32dc6dfb5
-SHA256: e676e505de6f331f9e3668ef75b1809ea0f9e7a0a3ee069c511cfab4547f3333
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/APRSGateway
-Description: APRS Gateway for Amateur Radio
- APRS Gateway for digital voice networks
- Bridges APRS data between digital voice networks and APRS-IS
- Built for Debian trixie
- Git commit: e861407
-
-Package: aprsclients
 Version: 2026.03.08-1~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -93,24 +74,24 @@ Description: APRS Gateway for Amateur Radio
  Built for Debian trixie
  Git commit: 72838f2
 
-Package: dmrclients
-Version: 2026.03.08-0~deb13u1
+Package: aprsclients
+Version: 2026.12.07-0~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/d/dmrclients/dmrclients_2026.03.08-0~deb13u1_amd64.deb
-Size: 2645316
-MD5sum: 00964e93d911a78892ce2d21aecbee55
-SHA1: 0c545e32f109ffc876dbcfbfe5e1cd028bb970fd
-SHA256: 7b0a660d0f9441a0fc76ec4c7cca241f448664cd2c7abf24ba8840b0f2807525
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/a/aprsclients/aprsclients_2026.12.07-0~deb13u1_amd64.deb
+Size: 583260
+MD5sum: a28775c8a8ad03646e1e7a035065b665
+SHA1: f861940ddd4b9fde15cacc7f238809dbcd1650b7
+SHA256: 323907a5fd0c9885f701bde17230f4902075fdb326eccf40e365ba1f685f7d07
 Section: hamradio
 Priority: optional
-Homepage: https://github.com/g4klx/DMRGateway
-Description: DMR Clients for Amateur Radio
- DMR Gateway and Cross-Mode converters for digital communications
- Includes DMRGateway, DMR2YSF, and DMR2NXDN
+Homepage: https://github.com/g4klx/APRSGateway
+Description: APRS Gateway for Amateur Radio
+ APRS Gateway for digital voice networks
+ Bridges APRS data between digital voice networks and APRS-IS
  Built for Debian trixie
- Git commits: DMRGateway a2b30fc, MMDVM_CM 1dd5383
+ Git commit: 1421dbe
 
 Package: dmrclients
 Version: 2026.03.08-1~deb13u1
@@ -187,6 +168,25 @@ Description: DMR Clients for Amateur Radio
  Includes DMRGateway, DMR2YSF, and DMR2NXDN
  Built for Debian trixie
  Git commits: DMRGateway d75d466, MMDVM_CM 1dd5383
+
+Package: dmrclients
+Version: 2026.12.07-0~deb13u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/d/dmrclients/dmrclients_2026.12.07-0~deb13u1_amd64.deb
+Size: 2979448
+MD5sum: bf98bab6a017b9141584b8110a0710e4
+SHA1: 6f402c99d51a3c3be50aa40bcd5b506675661d9a
+SHA256: aaaa87112965051224cf78f81c732e1702e57b6a5be8c6f7919cb5031f422591
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/DMRGateway
+Description: DMR Clients for Amateur Radio
+ DMR Gateway and Cross-Mode converters for digital communications
+ Includes DMRGateway, DMR2YSF, and DMR2NXDN
+ Built for Debian trixie
+ Git commits: DMRGateway dba831c, MMDVM_CM 1dd5383
 
 Package: dstarclients
 Version: 2026.03.23-0~deb13u1
@@ -474,29 +474,6 @@ Description: FM Clients for Amateur Radio
  Git commit: 38c27d3
 
 Package: mmdvmhost
-Version: 2026.12.01-0~deb13u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 14)
-Recommends: mosquitto
-Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.01-0~deb13u1_amd64.deb
-Size: 8689992
-MD5sum: 85d8e2da704c194308d53e0bd841ae22
-SHA1: 2e519fce4638f9854fb0d39ddf55484cdda5cb06
-SHA256: 5c10067bee7e982850a759e7a0196f851ec1a9359b6b424f2cbd67381289e73d
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/MMDVM-Host
-Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
- Multi-Mode Digital Voice Modem Host Software
- Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
- Includes the MMDVM-Display display driver, the MMDVM-Info information
- service it relies on, and the MMDVMCal calibration tool
- .
- Built for Debian trixie
- Git commits: MMDVM-Host d2a7d5d, MMDVMCal 888aa8e, MMDVM-Display a1a6f2a, MMDVM-Info 69d6c09
-
-Package: mmdvmhost
 Version: 2026.12.01-1~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -587,6 +564,29 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  .
  Built for Debian trixie
  Git commits: MMDVM-Host 7283138, MMDVMCal 888aa8e, MMDVM-Display 4964375, MMDVM-Info 69d6c09
+
+Package: mmdvmhost
+Version: 2026.12.07-0~deb13u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 14)
+Recommends: mosquitto
+Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.07-0~deb13u1_amd64.deb
+Size: 8754932
+MD5sum: aa778e898d9c5740c7286b4b54ba0ce7
+SHA1: fb127b777bd2905f9f92ae82211b8b20744737b0
+SHA256: dbd6db6a95d9c5f10d3cb39506e8d198c87b80c065ff1644561c9e90f9579be7
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/MMDVM-Host
+Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
+ Multi-Mode Digital Voice Modem Host Software
+ Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
+ Includes the MMDVM-Display display driver, the MMDVM-Info information
+ service it relies on, and the MMDVMCal calibration tool
+ .
+ Built for Debian trixie
+ Git commits: MMDVM-Host e7757d2, MMDVMCal 888aa8e, MMDVM-Display 478ba91, MMDVM-Info 69d6c09
 
 Package: nxdnclients
 Version: 2026.03.08-2~deb13u1
@@ -874,25 +874,6 @@ Description: Pi-Star MCP — web dashboard and process supervisor
  Built for Debian trixie
 
 Package: pocsagclients
-Version: 2026.03.08-0~deb13u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/p/pocsagclients/pocsagclients_2026.03.08-0~deb13u1_amd64.deb
-Size: 1156020
-MD5sum: c728f72685b3aa1d8d4b5f7d1bbc8b6f
-SHA1: eee5ce6c6da503a1ee78df34d1f38fd63efc6070
-SHA256: 151f2fa4029bd0e759461851e1fea39ac889bfde57d99c6c2835983be71284b2
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/DAPNETGateway
-Description: POCSAG/DAPNET Gateway for Amateur Radio
- DAPNET Gateway for POCSAG paging network
- Supports connection to the DAPNET amateur radio paging network
- Built for Debian trixie
- Git commit: c97ce09
-
-Package: pocsagclients
 Version: 2026.03.08-1~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -967,6 +948,25 @@ Description: POCSAG/DAPNET Gateway for Amateur Radio
  Supports connection to the DAPNET amateur radio paging network
  Built for Debian trixie
  Git commit: 29c9600
+
+Package: pocsagclients
+Version: 2026.12.07-0~deb13u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/p/pocsagclients/pocsagclients_2026.12.07-0~deb13u1_amd64.deb
+Size: 1427668
+MD5sum: 60e498e2a41d8f7496aa8c30643da63a
+SHA1: 52adc578b39ca2c1fbf76833018064e8c734e09e
+SHA256: 590f77cf768b6dbe87aa3c361bce631864df5eab3f298477de188e7a1444f18b
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/DAPNETGateway
+Description: POCSAG/DAPNET Gateway for Amateur Radio
+ DAPNET Gateway for POCSAG paging network
+ Supports connection to the DAPNET amateur radio paging network
+ Built for Debian trixie
+ Git commit: d4ecd40
 
 Package: ysfclients
 Version: 2026.11.08-2~deb13u1
