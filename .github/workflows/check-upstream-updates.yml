@@ -20,9 +20,10 @@ on:
         type: boolean
         default: true
 
-  # Run on schedule (twice daily at 2 AM and 2 PM UTC)
+  # Twice daily, 02:37 and 14:37 UTC: off the hour, as GitHub delays or
+  # drops scheduled runs set on the hour
   schedule:
-    - cron: '0 2,14 * * *'
+    - cron: '37 2,14 * * *'
 
 # Prevent concurrent update checks
 concurrency:
