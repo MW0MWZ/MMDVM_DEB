@@ -536,7 +536,7 @@ jobs:
         with:
           name: debian-packages-${{ matrix.debian_version }}-${{ matrix.arch }}-${{ matrix.package }}
           path: pool/
-          retention-days: 7
+          retention-days: 1
           include-hidden-files: false
 
   process-and-deploy:

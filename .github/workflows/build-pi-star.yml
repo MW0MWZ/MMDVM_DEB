@@ -168,7 +168,7 @@ jobs:
         with:
           name: pi-star-${{ matrix.debian_version }}-${{ matrix.arch }}
           path: pool/
-          retention-days: 7
+          retention-days: 1
 
   deploy:
     name: Deploy to GitHub Pages
