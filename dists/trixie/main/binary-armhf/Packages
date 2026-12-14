@@ -94,25 +94,6 @@ Description: APRS Gateway for Amateur Radio
  Git commit: 1421dbe
 
 Package: dmrclients
-Version: 2026.03.08-1~deb13u1
-Architecture: armhf
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/d/dmrclients/dmrclients_2026.03.08-1~deb13u1_armhf.deb
-Size: 2638648
-MD5sum: 8474d8ea70d5b4c93942ef723dc5f73d
-SHA1: a2b72c34ec31dc9badef2f9b25ee2bf87a7338f0
-SHA256: c75ca2c52fc443dfac9e858496568dcc328185ed3a96bb5cd281ebdad2e03ca8
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/DMRGateway
-Description: DMR Clients for Amateur Radio
- DMR Gateway and Cross-Mode converters for digital communications
- Includes DMRGateway, DMR2YSF, and DMR2NXDN
- Built for Debian trixie
- Git commits: DMRGateway a2b30fc, MMDVM_CM 1dd5383
-
-Package: dmrclients
 Version: 2026.03.08-2~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -187,6 +168,25 @@ Description: DMR Clients for Amateur Radio
  Includes DMRGateway, DMR2YSF, and DMR2NXDN
  Built for Debian trixie
  Git commits: DMRGateway dba831c, MMDVM_CM 1dd5383
+
+Package: dmrclients
+Version: 2026.12.14-0~deb13u1
+Architecture: armhf
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/d/dmrclients/dmrclients_2026.12.14-0~deb13u1_armhf.deb
+Size: 2884304
+MD5sum: d01828f3ec514e8c33d56ec0a299c44a
+SHA1: 4d8756fb64dc01050a3b2cbab984d8d2a4a666e5
+SHA256: 21068ad15ca50f2be7503a05f0276d6a29549fca5a9619b3d446f51405ab0116
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/DMRGateway
+Description: DMR Clients for Amateur Radio
+ DMR Gateway and Cross-Mode converters for digital communications
+ Includes DMRGateway, DMR2YSF, and DMR2NXDN
+ Built for Debian trixie
+ Git commits: DMRGateway 6cc2bf8, MMDVM_CM 1dd5383
 
 Package: dstarclients
 Version: 2026.11.08-3~deb13u1
@@ -614,25 +614,6 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  Git commits: MMDVM-Host 84afb18, MMDVMCal 888aa8e, MMDVM-Display 478ba91, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
 
 Package: nxdnclients
-Version: 2026.03.08-2~deb13u1
-Architecture: armhf
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/n/nxdnclients/nxdnclients_2026.03.08-2~deb13u1_armhf.deb
-Size: 2266820
-MD5sum: acb064ab9e6450a6c8634054ec6e9c76
-SHA1: 3fd19ee44085de5deef9ac1cc97a6faaf76e8386
-SHA256: bd5b9fbe8abe6f9f978cca8b61c6d58c303a16acc8e5744368ca3b6b8dffa924
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/NXDNClients
-Description: NXDN Clients for Amateur Radio
- NXDN Gateway, Parrot and Cross-Mode converters
- Includes NXDNGateway, NXDNParrot, and NXDN2DMR
- Built for Debian trixie
- Git commits: NXDNClients fdaf991, MMDVM_CM 1dd5383
-
-Package: nxdnclients
 Version: 2026.03.23-1~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -708,24 +689,24 @@ Description: NXDN Clients for Amateur Radio
  Built for Debian trixie
  Git commits: NXDNClients 4286c0a, MMDVM_CM 1dd5383
 
-Package: p25clients
-Version: 2026.03.08-1~deb13u1
+Package: nxdnclients
+Version: 2026.12.14-0~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.36), libgcc-s1 (>= 3.0), libstdc++6 (>= 11), libmosquitto1t64
-Filename: pool/main/p/p25clients/p25clients_2026.03.08-1~deb13u1_armhf.deb
-Size: 1129488
-MD5sum: f0d2c3ba35933b51cc02a88ec0bf53c9
-SHA1: 3e97ef757983ba9fdc1e629c402d6bbd323b2db9
-SHA256: e2e4eadb7e0aeea232c99b584ca6a8c4a2f7da103f69c8b3a2c16158403522c3
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/n/nxdnclients/nxdnclients_2026.12.14-0~deb13u1_armhf.deb
+Size: 2349128
+MD5sum: c0dbcca657d4fa4d0c76017277b40fcc
+SHA1: 5247e17f175a7e58cee535335bc8e577bbfc04bb
+SHA256: 4b037eec01fb43e372a6cd66ee0fce0f924f12892e7a56f940aee24b2c4c8c78
 Section: hamradio
 Priority: optional
-Homepage: https://github.com/g4klx/P25Clients
-Description: P25 Clients for Amateur Radio
- P25 Gateway and Parrot for digital communications
- Includes P25Gateway and P25Parrot
+Homepage: https://github.com/g4klx/NXDNClients
+Description: NXDN Clients for Amateur Radio
+ NXDN Gateway, Parrot and Cross-Mode converters
+ Includes NXDNGateway, NXDNParrot, and NXDN2DMR
  Built for Debian trixie
- Git commit: 9507e3d
+ Git commits: NXDNClients 0749fd1, MMDVM_CM 1dd5383
 
 Package: p25clients
 Version: 2026.03.08-2~deb13u1
@@ -802,6 +783,25 @@ Description: P25 Clients for Amateur Radio
  Includes P25Gateway and P25Parrot
  Built for Debian trixie
  Git commit: 9893f49
+
+Package: p25clients
+Version: 2026.12.14-0~deb13u1
+Architecture: armhf
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/p/p25clients/p25clients_2026.12.14-0~deb13u1_armhf.deb
+Size: 1223924
+MD5sum: 0705572d6dfcfffb75eb2a75a714eebe
+SHA1: 6b62277b67d1fb35089d33d7abd85a02eb257efb
+SHA256: d272a5a2733294e7af82ae63f9026463f684423c4d430c2c5854ef796d583394
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/P25Clients
+Description: P25 Clients for Amateur Radio
+ P25 Gateway and Parrot for digital communications
+ Includes P25Gateway and P25Parrot
+ Built for Debian trixie
+ Git commit: 676af93
 
 Package: pi-star
 Version: 2026.12.09-4~deb13u1
