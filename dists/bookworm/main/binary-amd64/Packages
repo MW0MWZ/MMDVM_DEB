@@ -474,29 +474,6 @@ Description: FM Clients for Amateur Radio
  Git commit: 38c27d3
 
 Package: mmdvmhost
-Version: 2026.12.07-0~deb12u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
-Recommends: mosquitto
-Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.07-0~deb12u1_amd64.deb
-Size: 8924724
-MD5sum: daa74232327bdff9865c77b4fd87dcca
-SHA1: 2eb3c614b26ca48584eb711b17946d27d4965976
-SHA256: 483fb9b54b30d58f7de5d57121192e487574ce0f4f7c9e300cffecba4a276d61
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/MMDVM-Host
-Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
- Multi-Mode Digital Voice Modem Host Software
- Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
- Includes the MMDVM-Display display driver, the MMDVM-Info information
- service it relies on, and the MMDVMCal calibration tool
- .
- Built for Debian bookworm
- Git commits: MMDVM-Host e7757d2, MMDVMCal 888aa8e, MMDVM-Display 478ba91, MMDVM-Info 69d6c09
-
-Package: mmdvmhost
 Version: 2026.12.11-0~deb12u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -587,6 +564,29 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  .
  Built for Debian bookworm
  Git commits: MMDVM-Host 3da53d8, MMDVMCal 888aa8e, MMDVM-Display ede9a9b, MMDVM-Info 69d6c09
+
+Package: mmdvmhost
+Version: 2026.12.21-1~deb12u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Recommends: mosquitto
+Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.21-1~deb12u1_amd64.deb
+Size: 8996772
+MD5sum: 9793466165b10c2c8d56eecee90a61e5
+SHA1: 4dc6e980c729057c20ac80c27429b57cdc047297
+SHA256: 2966c16be3498df8f52a53c7340385830b0ddafe3a5d32dc022c8805b739ee01
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/MMDVM-Host
+Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
+ Multi-Mode Digital Voice Modem Host Software
+ Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
+ Includes the MMDVM-Display display driver, the MMDVM-Info information
+ service it relies on, and the MMDVMCal calibration tool
+ .
+ Built for Debian bookworm
+ Git commits: MMDVM-Host 25ec34c, MMDVMCal 888aa8e, MMDVM-Display ede9a9b, MMDVM-Info 69d6c09
 
 Package: nxdnclients
 Version: 2026.11.16-1~deb12u1
