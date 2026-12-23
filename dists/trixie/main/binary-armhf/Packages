@@ -189,27 +189,6 @@ Description: DMR Clients for Amateur Radio
  Git commits: DMRGateway 4513514, MMDVM_CM 1dd5383
 
 Package: dstarclients
-Version: 2026.11.08-3~deb13u1
-Architecture: armhf
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 13.1)
-Recommends: mosquitto
-Filename: pool/main/d/dstarclients/dstarclients_2026.11.08-3~deb13u1_armhf.deb
-Size: 644076
-MD5sum: 60a1994c18462568f99d29f518254ee1
-SHA1: 09381ec0f351c497e4e7d6468051d19fbc6b936a
-SHA256: 89305861c87da20f800cff37cf9e46ce0e4a885020afc93886db746aebd1b027
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/DStarGateway
-Description: D-Star Gateway and Tools
- D-Star Gateway for digital voice amateur radio
- Includes gateway, time server, remote control, and transmit tools
- .
- Built for Debian trixie
- Git commit: 289d06e
-
-Package: dstarclients
 Version: 2026.11.08-4~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -293,23 +272,26 @@ Description: D-Star Gateway and Tools
  Built for Debian trixie
  Git commit: 03b16ea
 
-Package: dstarrepeater
-Version: 2026.03.08-0~deb13u1
+Package: dstarclients
+Version: 2026.12.23-0~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6, libgcc-s1, libstdc++6, libwxgtk3.2-1t64, libwxbase3.2-1t64, libusb-1.0-0, libasound2, libmosquitto1
-Filename: pool/main/d/dstarrepeater/dstarrepeater_2026.03.08-0~deb13u1_armhf.deb
-Size: 644472
-MD5sum: 5934f5ee4124fa0b6c7dc3d9d902580c
-SHA1: 4563032e4e715c36358d34af08529c6350db4f94
-SHA256: 8b7555c01a0eb1986a8bd4c3fa4d28dd0b1fc78012472ef7e9d6282660e89820
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 13.1)
+Recommends: mosquitto
+Filename: pool/main/d/dstarclients/dstarclients_2026.12.23-0~deb13u1_armhf.deb
+Size: 679540
+MD5sum: e7f2bf86febad2d44c07dc2d141dc27d
+SHA1: 829847b5595b15ff0125b678e82d94799a21564a
+SHA256: 98ffabc1c4f1efdcbce4684cd15b9c7c3f3c8c8d603d587cd92807431c5770fd
 Section: hamradio
 Priority: optional
-Homepage: https://github.com/g4klx/DStarRepeater
-Description: D-Star Repeater Controller for Amateur Radio
- Complete D-Star repeater system with multiple hardware support
+Homepage: https://github.com/g4klx/DStarGateway
+Description: D-Star Gateway and Tools
+ D-Star Gateway for digital voice amateur radio
+ Includes gateway, time server, remote control, and transmit tools
+ .
  Built for Debian trixie
- Git commit: 630ff49
+ Git commit: ba7af1c
 
 Package: dstarrepeater
 Version: 2026.03.08-1~deb13u1
@@ -382,6 +364,24 @@ Description: D-Star Repeater Controller for Amateur Radio
  D-Star repeater controller daemon with MQTT telemetry support
  Built for Debian trixie
  Git commit: 6f2550b
+
+Package: dstarrepeater
+Version: 2026.12.23-0~deb13u1
+Architecture: armhf
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libasound2t64 (>= 1.0.16), libc6 (>= 2.38), libgcc-s1 (>= 3.5), libmosquitto1 (>= 1.6), libstdc++6 (>= 11), libusb-1.0-0 (>= 2:1.0.9)
+Filename: pool/main/d/dstarrepeater/dstarrepeater_2026.12.23-0~deb13u1_armhf.deb
+Size: 455768
+MD5sum: a00e379577b17bff8b99440ba7042e73
+SHA1: 8701f3fb9cdefdcc34df4e2ad7af41c942808e1f
+SHA256: 302760a473ac59f4f61551d66afa1e5ef2156d7d2c281830e9382d780dd0a27b
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/DStarRepeater
+Description: D-Star Repeater Controller for Amateur Radio
+ D-Star repeater controller daemon with MQTT telemetry support
+ Built for Debian trixie
+ Git commit: b42c588
 
 Package: fmclients
 Version: 2026.03.08-1~deb13u1
@@ -472,34 +472,6 @@ Description: FM Clients for Amateur Radio
  FM repeater gateway for digital modes
  Built for Debian trixie
  Git commit: 38c27d3
-
-Package: mmdvmhost
-Version: 2026.12.11-0~deb13u1
-Architecture: armhf
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libi2c0 (>= 4.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 14), wiringpi (>= 3.0), i2c-tools
-Recommends: mosquitto
-Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.11-0~deb13u1_armhf.deb
-Size: 8588056
-MD5sum: 20dac2d866c86911af725fac0c45af4c
-SHA1: a0be747d56602974427f4c3619e01a512cf79018
-SHA256: 788d43229e0f76cfb2163fb5faf3b6b0cc25716e9591bd0d7aa462a3e90cd123
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/MMDVM-Host
-Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
- Multi-Mode Digital Voice Modem Host Software
- Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
- Includes the MMDVM-Display display driver, the MMDVM-Info information
- service it relies on, and the MMDVMCal calibration tool
- .
- This ARM build includes display hardware support for:
- - OLED displays (SSD1306, SH1106) via ArduiPi_OLED
- - HD44780 LCD displays with I2C PCF8574 expander
- - Uses wiringPi package from deb.pistar.uk
- .
- Built for Debian trixie
- Git commits: MMDVM-Host 84afb18, MMDVMCal 888aa8e, MMDVM-Display 478ba91, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
 
 Package: mmdvmhost
 Version: 2026.12.19-0~deb13u1
@@ -613,24 +585,33 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  Built for Debian trixie
  Git commits: MMDVM-Host 25ec34c, MMDVMCal 888aa8e, MMDVM-Display ede9a9b, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
 
-Package: nxdnclients
-Version: 2026.11.16-1~deb13u1
+Package: mmdvmhost
+Version: 2026.12.23-0~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
-Filename: pool/main/n/nxdnclients/nxdnclients_2026.11.16-1~deb13u1_armhf.deb
-Size: 2345916
-MD5sum: 2a2dde6e8e775a082da1161b7e157aef
-SHA1: 273341ad25aee59b23fceba35c88b079cfb8a8a1
-SHA256: 414a5d74c65abdab6d85b0875627edd54b856036a152bd404faba0704f94316b
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libi2c0 (>= 4.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 14), wiringpi (>= 3.0), i2c-tools
+Recommends: mosquitto
+Filename: pool/main/m/mmdvmhost/mmdvmhost_2026.12.23-0~deb13u1_armhf.deb
+Size: 8638248
+MD5sum: 9d2ad059cd44c12142a8e6554273a308
+SHA1: ef05fae0f1a331263c96ccdd500dc414b363c032
+SHA256: 1e17641c994e605efb1046ae22af4cea223dabfe8e528a201e447bac77d3be9f
 Section: hamradio
 Priority: optional
-Homepage: https://github.com/g4klx/NXDNClients
-Description: NXDN Clients for Amateur Radio
- NXDN Gateway, Parrot and Cross-Mode converters
- Includes NXDNGateway, NXDNParrot, and NXDN2DMR
+Homepage: https://github.com/g4klx/MMDVM-Host
+Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
+ Multi-Mode Digital Voice Modem Host Software
+ Supports D-Star, DMR, YSF, P25, NXDN, POCSAG and FM
+ Includes the MMDVM-Display display driver, the MMDVM-Info information
+ service it relies on, and the MMDVMCal calibration tool
+ .
+ This ARM build includes display hardware support for:
+ - OLED displays (SSD1306, SH1106) via ArduiPi_OLED
+ - HD44780 LCD displays with I2C PCF8574 expander
+ - Uses wiringPi package from deb.pistar.uk
+ .
  Built for Debian trixie
- Git commits: NXDNClients 2317ab4, MMDVM_CM 1dd5383
+ Git commits: MMDVM-Host c0fde1d, MMDVMCal 888aa8e, MMDVM-Display ede9a9b, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
 
 Package: nxdnclients
 Version: 2026.11.20-0~deb13u1
@@ -707,6 +688,25 @@ Description: NXDN Clients for Amateur Radio
  Includes NXDNGateway, NXDNParrot, and NXDN2DMR
  Built for Debian trixie
  Git commits: NXDNClients 539c393, MMDVM_CM 1dd5383
+
+Package: nxdnclients
+Version: 2026.12.23-0~deb13u1
+Architecture: armhf
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/n/nxdnclients/nxdnclients_2026.12.23-0~deb13u1_armhf.deb
+Size: 2352132
+MD5sum: a1d4cc32320fd51259eb031867b0baca
+SHA1: e37576b79fe3c2fa4f567cd534158192d5f3f90c
+SHA256: 643f0684b50fa99dd0786c5fba66d4c9c28f20fbd71c724e93718c860829977c
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/NXDNClients
+Description: NXDN Clients for Amateur Radio
+ NXDN Gateway, Parrot and Cross-Mode converters
+ Includes NXDNGateway, NXDNParrot, and NXDN2DMR
+ Built for Debian trixie
+ Git commits: NXDNClients 8923086, MMDVM_CM 1dd5383
 
 Package: p25clients
 Version: 2026.11.16-1~deb13u1
@@ -1049,36 +1049,6 @@ Description: The wiringPi libraries, headers and gpio command
 Uploaders: Grazer Computer Club - GC2 <wiringpi@gc2.at>
 
 Package: ysfclients
-Version: 2026.11.20-0~deb13u1
-Architecture: armhf
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
-Recommends: ntp | chrony
-Filename: pool/main/y/ysfclients/ysfclients_2026.11.20-0~deb13u1_armhf.deb
-Size: 4622020
-MD5sum: 87cf84124aaef9df1a228d4933e4c6e0
-SHA1: 2f5642dada17ca0cd9c832b47b993ef3b9ebdf6d
-SHA256: 0ba81ecddeaf10f035b614c6b4d0d081dfb2eab64787c9bef887606166858d41
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/YSFClients
-Description: YSF Clients for Amateur Radio
- YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
- digital communications using Yaesu System Fusion (YSF) protocol.
- .
- This package includes:
-  - YSFGateway: Gateway for YSF networks
-  - YSFParrot: Echo/parrot server for testing
-  - DGIdGateway: Digital Group ID Gateway
-  - YSF2DMR: Cross-mode converter from YSF to DMR
-  - YSF2NXDN: Cross-mode converter from YSF to NXDN
-  - YSF2P25: Cross-mode converter from YSF to P25
- .
- Built for Debian trixie
- YSFClients commit: 36106e3
- MMDVM_CM commit: 1dd5383
-
-Package: ysfclients
 Version: 2026.11.24-0~deb13u1
 Architecture: armhf
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -1196,4 +1166,34 @@ Description: YSF Clients for Amateur Radio
  .
  Built for Debian trixie
  YSFClients commit: 27c6277
+ MMDVM_CM commit: 1dd5383
+
+Package: ysfclients
+Version: 2026.12.23-0~deb13u1
+Architecture: armhf
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.5), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Recommends: ntp | chrony
+Filename: pool/main/y/ysfclients/ysfclients_2026.12.23-0~deb13u1_armhf.deb
+Size: 4629592
+MD5sum: f90fe2a972869320dd2d677722702763
+SHA1: a9b7062b6385a2f8a537f7838f175cf9ee8f9fee
+SHA256: efd7d09290bf81672bee1edc5ba7633273e879e834730a3c7d85e44ce4812966
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/YSFClients
+Description: YSF Clients for Amateur Radio
+ YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
+ digital communications using Yaesu System Fusion (YSF) protocol.
+ .
+ This package includes:
+  - YSFGateway: Gateway for YSF networks
+  - YSFParrot: Echo/parrot server for testing
+  - DGIdGateway: Digital Group ID Gateway
+  - YSF2DMR: Cross-mode converter from YSF to DMR
+  - YSF2NXDN: Cross-mode converter from YSF to NXDN
+  - YSF2P25: Cross-mode converter from YSF to P25
+ .
+ Built for Debian trixie
+ YSFClients commit: 2aaaa24
  MMDVM_CM commit: 1dd5383
