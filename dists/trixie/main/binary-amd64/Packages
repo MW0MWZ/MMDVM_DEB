@@ -294,24 +294,6 @@ Description: D-Star Gateway and Tools
  Git commit: ba7af1c
 
 Package: dstarrepeater
-Version: 2026.03.08-1~deb13u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6, libgcc-s1, libstdc++6, libwxgtk3.2-1t64, libwxbase3.2-1t64, libusb-1.0-0, libasound2, libmosquitto1
-Filename: pool/main/d/dstarrepeater/dstarrepeater_2026.03.08-1~deb13u1_amd64.deb
-Size: 720292
-MD5sum: 91ad022e6d81dbb7a04a69c03397f076
-SHA1: 9c9d1dfbea68151e8d32eed67e827d1f680ca041
-SHA256: cfbba6b64c7f76899630fcf9ea3027651860b6e00124a84956dfbc2c9200fc25
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/DStarRepeater
-Description: D-Star Repeater Controller for Amateur Radio
- Complete D-Star repeater system with multiple hardware support
- Built for Debian trixie
- Git commit: 630ff49
-
-Package: dstarrepeater
 Version: 2026.03.08-2~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -382,6 +364,24 @@ Description: D-Star Repeater Controller for Amateur Radio
  D-Star repeater controller daemon with MQTT telemetry support
  Built for Debian trixie
  Git commit: b42c588
+
+Package: dstarrepeater
+Version: 2026.12.29-0~deb13u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libasound2t64 (>= 1.0.16), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libmosquitto1 (>= 1.6), libstdc++6 (>= 11), libusb-1.0-0 (>= 2:1.0.9)
+Filename: pool/main/d/dstarrepeater/dstarrepeater_2026.12.29-0~deb13u1_amd64.deb
+Size: 489936
+MD5sum: 4e4b9754c24512c3325999ea696e6013
+SHA1: aafa6cd203856da3f6021597912f3a8673430d62
+SHA256: 6d0667e08891fc70c1cff1e62eef49871f50ab70ea055401c8a2bbfdf64d4665
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/DStarRepeater
+Description: D-Star Repeater Controller for Amateur Radio
+ D-Star repeater controller daemon with MQTT telemetry support
+ Built for Debian trixie
+ Git commit: d845b49
 
 Package: fmclients
 Version: 2026.03.08-1~deb13u1
@@ -969,36 +969,6 @@ Description: POCSAG/DAPNET Gateway for Amateur Radio
  Git commit: d4ecd40
 
 Package: ysfclients
-Version: 2026.11.30-0~deb13u1
-Architecture: amd64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
-Recommends: ntp | chrony
-Filename: pool/main/y/ysfclients/ysfclients_2026.11.30-0~deb13u1_amd64.deb
-Size: 4768424
-MD5sum: 7b05f85f7164fd8dfff75ea433043a9b
-SHA1: 7e284929aa7c9fa914da8415248783fb00eceaad
-SHA256: 823adcaf61e0a56f9cf14a22eb3f1887b20a960fa9a8274e19808f0c5019d757
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/YSFClients
-Description: YSF Clients for Amateur Radio
- YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
- digital communications using Yaesu System Fusion (YSF) protocol.
- .
- This package includes:
-  - YSFGateway: Gateway for YSF networks
-  - YSFParrot: Echo/parrot server for testing
-  - DGIdGateway: Digital Group ID Gateway
-  - YSF2DMR: Cross-mode converter from YSF to DMR
-  - YSF2NXDN: Cross-mode converter from YSF to NXDN
-  - YSF2P25: Cross-mode converter from YSF to P25
- .
- Built for Debian trixie
- YSFClients commit: 02a0fb8
- MMDVM_CM commit: 1dd5383
-
-Package: ysfclients
 Version: 2026.12.01-0~deb13u1
 Architecture: amd64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -1116,4 +1086,34 @@ Description: YSF Clients for Amateur Radio
  .
  Built for Debian trixie
  YSFClients commit: cf993c9
+ MMDVM_CM commit: 1dd5383
+
+Package: ysfclients
+Version: 2026.12.29-0~deb13u1
+Architecture: amd64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Recommends: ntp | chrony
+Filename: pool/main/y/ysfclients/ysfclients_2026.12.29-0~deb13u1_amd64.deb
+Size: 4785736
+MD5sum: ddfec388abe80a4c2eaa0365c1ed8e44
+SHA1: 89e494f29a90e3ec4184fb5b43a90f942dd7b918
+SHA256: 2edec970905c283a5a15b56121b8ea941b9499063e153eeb49226f58c7c8fa7e
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/YSFClients
+Description: YSF Clients for Amateur Radio
+ YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
+ digital communications using Yaesu System Fusion (YSF) protocol.
+ .
+ This package includes:
+  - YSFGateway: Gateway for YSF networks
+  - YSFParrot: Echo/parrot server for testing
+  - DGIdGateway: Digital Group ID Gateway
+  - YSF2DMR: Cross-mode converter from YSF to DMR
+  - YSF2NXDN: Cross-mode converter from YSF to NXDN
+  - YSF2P25: Cross-mode converter from YSF to P25
+ .
+ Built for Debian trixie
+ YSFClients commit: 846176d
  MMDVM_CM commit: 1dd5383
