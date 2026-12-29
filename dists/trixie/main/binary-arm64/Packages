@@ -614,25 +614,6 @@ Description: MMDVM-Host, MMDVM-Display, MMDVM-Info and MMDVMCal
  Git commits: MMDVM-Host c0fde1d, MMDVMCal 888aa8e, MMDVM-Display ede9a9b, MMDVM-Info 69d6c09, ArduiPi_OLED 1163985
 
 Package: nxdnclients
-Version: 2026.11.20-0~deb13u1
-Architecture: arm64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 4.2), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
-Filename: pool/main/n/nxdnclients/nxdnclients_2026.11.20-0~deb13u1_arm64.deb
-Size: 2363812
-MD5sum: d3465478275de30937b8961d15ed8234
-SHA1: 63146c2c2b3ff6fa42272d3a2076e4c177d393a3
-SHA256: 697780bc1db469e374ef455d737df7d9d05edee1063a030400d8f1242476eb05
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/NXDNClients
-Description: NXDN Clients for Amateur Radio
- NXDN Gateway, Parrot and Cross-Mode converters
- Includes NXDNGateway, NXDNParrot, and NXDN2DMR
- Built for Debian trixie
- Git commits: NXDNClients 342f086, MMDVM_CM 1dd5383
-
-Package: nxdnclients
 Version: 2026.11.30-0~deb13u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -708,24 +689,24 @@ Description: NXDN Clients for Amateur Radio
  Built for Debian trixie
  Git commits: NXDNClients 8923086, MMDVM_CM 1dd5383
 
-Package: p25clients
-Version: 2026.11.16-1~deb13u1
+Package: nxdnclients
+Version: 2026.12.28-0~deb13u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
 Depends: libc6 (>= 2.38), libgcc-s1 (>= 4.2), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
-Filename: pool/main/p/p25clients/p25clients_2026.11.16-1~deb13u1_arm64.deb
-Size: 1225424
-MD5sum: 34dde94295e20cf3dd06dc0297df2289
-SHA1: 52205ce0c344011bbd9e0df3c1fadcd087a4e1ba
-SHA256: b65c3765a8971b411fced25b28e6e23ada229d9ceb792ed41d66b24d6ee94afb
+Filename: pool/main/n/nxdnclients/nxdnclients_2026.12.28-0~deb13u1_arm64.deb
+Size: 2373240
+MD5sum: 8c28e53ea95e35744245130c1c253a59
+SHA1: 2e1c140735684df3f6090bb1307123be87c6abf4
+SHA256: ee435dd86f8d9fe8e34a1c4f00af86380a2897bfd1528c9a9b85b34bccdf1de1
 Section: hamradio
 Priority: optional
-Homepage: https://github.com/g4klx/P25Clients
-Description: P25 Clients for Amateur Radio
- P25 Gateway and Parrot for digital communications
- Includes P25Gateway and P25Parrot
+Homepage: https://github.com/g4klx/NXDNClients
+Description: NXDN Clients for Amateur Radio
+ NXDN Gateway, Parrot and Cross-Mode converters
+ Includes NXDNGateway, NXDNParrot, and NXDN2DMR
  Built for Debian trixie
- Git commit: f68e7f4
+ Git commits: NXDNClients 3add53b, MMDVM_CM 1dd5383
 
 Package: p25clients
 Version: 2026.11.20-0~deb13u1
@@ -802,6 +783,25 @@ Description: P25 Clients for Amateur Radio
  Includes P25Gateway and P25Parrot
  Built for Debian trixie
  Git commit: 0e549af
+
+Package: p25clients
+Version: 2026.12.28-0~deb13u1
+Architecture: arm64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 4.2), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Filename: pool/main/p/p25clients/p25clients_2026.12.28-0~deb13u1_arm64.deb
+Size: 1235888
+MD5sum: 586cf6270aec16b21a9d07383a17e259
+SHA1: d6951613424f41596671a7c66021960bf3c5c553
+SHA256: 2ddcf717269ed047eb14372ee20469e4a21a0d71e61dd2ffc5f6722686db69c6
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/P25Clients
+Description: P25 Clients for Amateur Radio
+ P25 Gateway and Parrot for digital communications
+ Includes P25Gateway and P25Parrot
+ Built for Debian trixie
+ Git commit: b7f7ff6
 
 Package: pi-star
 Version: 2026.12.21-4~deb13u1
@@ -1049,36 +1049,6 @@ Description: The wiringPi libraries, headers and gpio command
 Uploaders: Grazer Computer Club - GC2 <wiringpi@gc2.at>
 
 Package: ysfclients
-Version: 2026.11.24-0~deb13u1
-Architecture: arm64
-Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 4.2), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
-Recommends: ntp | chrony
-Filename: pool/main/y/ysfclients/ysfclients_2026.11.24-0~deb13u1_arm64.deb
-Size: 4632488
-MD5sum: 3107f8b986bd24cfef533c3d01db51cc
-SHA1: ea356f842bd0afd07081db4a6fb4d0b85e8a5791
-SHA256: eb4895b5bf5da691fb4e2e759f8081a214e0d30d46f9fd9947bd6f2a4eb02bde
-Section: hamradio
-Priority: optional
-Homepage: https://github.com/g4klx/YSFClients
-Description: YSF Clients for Amateur Radio
- YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
- digital communications using Yaesu System Fusion (YSF) protocol.
- .
- This package includes:
-  - YSFGateway: Gateway for YSF networks
-  - YSFParrot: Echo/parrot server for testing
-  - DGIdGateway: Digital Group ID Gateway
-  - YSF2DMR: Cross-mode converter from YSF to DMR
-  - YSF2NXDN: Cross-mode converter from YSF to NXDN
-  - YSF2P25: Cross-mode converter from YSF to P25
- .
- Built for Debian trixie
- YSFClients commit: 405aa74
- MMDVM_CM commit: 1dd5383
-
-Package: ysfclients
 Version: 2026.11.30-0~deb13u1
 Architecture: arm64
 Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
@@ -1196,4 +1166,34 @@ Description: YSF Clients for Amateur Radio
  .
  Built for Debian trixie
  YSFClients commit: 2aaaa24
+ MMDVM_CM commit: 1dd5383
+
+Package: ysfclients
+Version: 2026.12.28-0~deb13u1
+Architecture: arm64
+Maintainer: MW0MWZ <andy@mw0mwz.co.uk>
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 4.2), libgps30t64 (>= 3.3), libmosquitto1 (>= 1.6), libstdc++6 (>= 11)
+Recommends: ntp | chrony
+Filename: pool/main/y/ysfclients/ysfclients_2026.12.28-0~deb13u1_arm64.deb
+Size: 4645164
+MD5sum: 4634efc2036a11169ce2862af260ee56
+SHA1: 57f0379424c6b5d2a576749a6d9dbb1b4f85fb70
+SHA256: 8e1ab334c2469404f8c4a7a0820aceaacf18aafefbaa44de371a098f0f537419
+Section: hamradio
+Priority: optional
+Homepage: https://github.com/g4klx/YSFClients
+Description: YSF Clients for Amateur Radio
+ YSF Gateway, Parrot, DGId Gateway and Cross-Mode converters for
+ digital communications using Yaesu System Fusion (YSF) protocol.
+ .
+ This package includes:
+  - YSFGateway: Gateway for YSF networks
+  - YSFParrot: Echo/parrot server for testing
+  - DGIdGateway: Digital Group ID Gateway
+  - YSF2DMR: Cross-mode converter from YSF to DMR
+  - YSF2NXDN: Cross-mode converter from YSF to NXDN
+  - YSF2P25: Cross-mode converter from YSF to P25
+ .
+ Built for Debian trixie
+ YSFClients commit: cf993c9
  MMDVM_CM commit: 1dd5383
